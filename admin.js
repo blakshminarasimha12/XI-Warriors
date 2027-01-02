@@ -11,8 +11,13 @@ document.addEventListener("DOMContentLoaded", function () {
     const totalBowlers = document.getElementById("totalBowlers");
     const totalAllrounders = document.getElementById("totalAllrounders");
 
+    const photoInput = document.getElementById("playerPhoto");
+    const photoPreview = document.getElementById("photoPreview");
+
     let editingPlayerId = null;
     let selectedPhotoData = "";
+
+    // DEFAULT PLAYERS
 
     const defaultPlayers = [
         {
@@ -46,51 +51,94 @@ document.addEventListener("DOMContentLoaded", function () {
             photo: ""
         }
     ];
-    const photoInput = document.getElementById("playerPhoto");
-const photoPreview = document.getElementById("photoPreview");
 
-photoInput.addEventListener("change", function () {
-    const file = this.files[0];
+    // LOAD PLAYERS
 
-    if (!file) return;
-
-    if (!file.type.startsWith("image/")) {
-        alert("Please select an image file.");
-        this.value = "";
-        return;
-    }
-
-    if (file.size > 2 * 1024 * 1024) {
-        alert("Photo size must be below 2 MB.");
-        this.value = "";
-        return;
-    }
-
-    const reader = new FileReader();
-
-    reader.onload = function (event) {
-        selectedPhotoData = event.target.result;
-        photoPreview.src = selectedPhotoData;
-        photoPreview.style.display = "block";
-    };
-
-    reader.readAsDataURL(file);
-});
     let players;
 
     try {
         const savedPlayers = localStorage.getItem("xiWarriorsPlayers");
-        players = savedPlayers ? JSON.parse(savedPlayers) : defaultPlayers;
-        if (!Array.isArray(players)) players = defaultPlayers;
+
+        players = savedPlayers
+            ? JSON.parse(savedPlayers)
+            : defaultPlayers;
+
+        if (!Array.isArray(players)) {
+            players = defaultPlayers;
+        }
+
     } catch (error) {
         players = defaultPlayers;
     }
 
+    // SAVE PLAYERS
+
     function savePlayers() {
-        localStorage.setItem("xiWarriorsPlayers", JSON.stringify(players));
+        try {
+            localStorage.setItem(
+                "xiWarriorsPlayers",
+                JSON.stringify(players)
+            );
+            return true;
+
+        } catch (error) {
+            alert("Storage is full. Please use a smaller player photo.");
+            return false;
+        }
     }
 
+    // PHOTO UPLOAD
+
+    photoInput.addEventListener("change", function () {
+
+        const file = this.files[0];
+
+        if (!file) return;
+
+        if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+            alert("Please select JPG, PNG or WEBP photo.");
+            this.value = "";
+            return;
+        }
+
+        if (file.size > 2 * 1024 * 1024) {
+            alert("Photo size must be below 2 MB.");
+            this.value = "";
+            return;
+        }
+
+        const reader = new FileReader();
+
+        reader.onload = function (event) {
+
+            selectedPhotoData = event.target.result;
+
+            photoPreview.src = selectedPhotoData;
+            photoPreview.style.display = "block";
+
+        };
+
+        reader.readAsDataURL(file);
+
+    });
+
+    // CLEAR PHOTO
+
+    function clearPhoto() {
+
+        selectedPhotoData = "";
+
+        photoInput.value = "";
+
+        photoPreview.src = "";
+        photoPreview.style.display = "none";
+
+    }
+
+    // STATISTICS
+
     function updateStatistics() {
+
         totalPlayers.textContent = players.length;
 
         totalBatsmen.textContent =
@@ -101,9 +149,13 @@ photoInput.addEventListener("change", function () {
 
         totalAllrounders.textContent =
             players.filter(p => p.role === "All-rounder").length;
+
     }
 
+    // DISPLAY PLAYERS
+
     function renderPlayers() {
+
         playerList.innerHTML = "";
 
         players.forEach(function (player) {
@@ -111,25 +163,42 @@ photoInput.addEventListener("change", function () {
             const card = document.createElement("div");
             card.className = "player-card";
 
+            // PHOTO
+
             const photo = document.createElement("div");
             photo.className = "player-photo";
 
             if (player.photo) {
+
                 const img = document.createElement("img");
+
                 img.src = player.photo;
                 img.alt = player.name;
+
                 img.onerror = function () {
+
                     photo.innerHTML = "";
+
                     const fallback = document.createElement("span");
                     fallback.textContent = player.name.charAt(0);
+
                     photo.appendChild(fallback);
+
                 };
+
                 photo.appendChild(img);
+
             } else {
+
                 const initials = document.createElement("span");
+
                 initials.textContent = player.name.charAt(0);
+
                 photo.appendChild(initials);
+
             }
+
+            // PLAYER INFORMATION
 
             const info = document.createElement("div");
             info.className = "player-info";
@@ -152,52 +221,95 @@ photoInput.addEventListener("change", function () {
             const position = document.createElement("p");
             position.textContent = "Position: " + player.position;
 
+            // EDIT AND DELETE
+
             const actions = document.createElement("div");
             actions.className = "player-actions";
 
             const editButton = document.createElement("button");
+
             editButton.className = "edit-btn";
             editButton.textContent = "EDIT";
+
             editButton.addEventListener("click", function () {
                 editPlayer(player.id);
             });
 
             const deleteButton = document.createElement("button");
+
             deleteButton.className = "delete-btn";
             deleteButton.textContent = "DELETE";
+
             deleteButton.addEventListener("click", function () {
                 deletePlayer(player.id);
             });
 
             actions.append(editButton, deleteButton);
 
-            info.append(name, role, jersey, batting, bowling, position, actions);
+            info.append(
+                name,
+                role,
+                jersey,
+                batting,
+                bowling,
+                position,
+                actions
+            );
+
             card.append(photo, info);
+
             playerList.appendChild(card);
+
         });
 
         updateStatistics();
+
     }
 
+    // ADD PLAYER BUTTON
+
     addPlayerBtn.addEventListener("click", function () {
+
         editingPlayerId = null;
+
         playerForm.reset();
+
+        clearPhoto();
+
+        addPlayerBtn.textContent = "+ Add Player";
+
         playerFormContainer.hidden = false;
-        playerForm.scrollIntoView({ behavior: "smooth" });
+
+        playerForm.scrollIntoView({
+            behavior: "smooth"
+        });
+
     });
 
+    // SAVE PLAYER
+
     playerForm.addEventListener("submit", function (event) {
+
         event.preventDefault();
 
         const player = {
+
             id: editingPlayerId || Date.now(),
+
             name: document.getElementById("playerName").value.trim(),
+
             role: document.getElementById("playerRole").value,
+
             jersey: document.getElementById("jerseyNumber").value.trim(),
-            batting: document.getElementById("battingStyle").value.trim(),
-            bowling: document.getElementById("bowlingStyle").value.trim(),
+
+            batting: document.getElementById("battingStyle").value,
+
+            bowling: document.getElementById("bowlingStyle").value,
+
             position: document.getElementById("playerPosition").value,
+
             photo: selectedPhotoData
+
         };
 
         if (!player.name) {
@@ -206,56 +318,97 @@ photoInput.addEventListener("change", function () {
         }
 
         if (editingPlayerId) {
+
             players = players.map(function (oldPlayer) {
-                return oldPlayer.id === editingPlayerId ? player : oldPlayer;
+
+                return oldPlayer.id === editingPlayerId
+                    ? player
+                    : oldPlayer;
+
             });
+
         } else {
+
             players.push(player);
+
         }
 
-        savePlayers();
+        if (!savePlayers()) {
+            return;
+        }
+
         renderPlayers();
 
         playerForm.reset();
-        selectedPhotoData = "";
-photoPreview.style.display = "none";
-photoInput.value = "";
+
+        clearPhoto();
+
         playerFormContainer.hidden = true;
+
         editingPlayerId = null;
 
+        addPlayerBtn.textContent = "+ Add Player";
+
         alert("Player saved successfully!");
+
     });
 
+    // EDIT PLAYER
+
     function editPlayer(id) {
+
         const player = players.find(p => p.id === id);
+
         if (!player) return;
 
         editingPlayerId = id;
 
         document.getElementById("playerName").value = player.name;
-        document.getElementById("playerRole").value = player.role;
-        document.getElementById("jerseyNumber").value = player.jersey;
-        document.getElementById("battingStyle").value = player.batting;
-        document.getElementById("bowlingStyle").value = player.bowling;
-        document.getElementById("playerPosition").value = player.position;
-        selectedPhotoData = player.photo || "";
-photoInput.value = "";
 
-if (selectedPhotoData) {
-    photoPreview.src = selectedPhotoData;
-    photoPreview.style.display = "block";
-} else {
-    photoPreview.style.display = "none";
-}
+        document.getElementById("playerRole").value = player.role;
+
+        document.getElementById("jerseyNumber").value =
+            player.jersey === "-" ? "" : player.jersey;
+
+        document.getElementById("battingStyle").value =
+            player.batting === "-" ? "" : player.batting;
+
+        document.getElementById("bowlingStyle").value =
+            player.bowling === "-" ? "" : player.bowling;
+
+        document.getElementById("playerPosition").value = player.position;
+
+        selectedPhotoData = player.photo || "";
+
+        photoInput.value = "";
+
+        if (selectedPhotoData) {
+
+            photoPreview.src = selectedPhotoData;
+            photoPreview.style.display = "block";
+
+        } else {
+
+            photoPreview.style.display = "none";
+
+        }
 
         playerFormContainer.hidden = false;
-        playerForm.scrollIntoView({ behavior: "smooth" });
 
         addPlayerBtn.textContent = "Editing Player";
+
+        playerForm.scrollIntoView({
+            behavior: "smooth"
+        });
+
     }
 
+    // DELETE PLAYER
+
     function deletePlayer(id) {
+
         const player = players.find(p => p.id === id);
+
         if (!player) return;
 
         const confirmDelete = confirm(
@@ -264,15 +417,29 @@ if (selectedPhotoData) {
 
         if (!confirmDelete) return;
 
-        players = players.filter(p => p.id !== id);
+        const updatedPlayers = players.filter(p => p.id !== id);
 
-        savePlayers();
+        const oldPlayers = players;
+
+        players = updatedPlayers;
+
+        if (!savePlayers()) {
+            players = oldPlayers;
+            return;
+        }
+
         renderPlayers();
 
         alert("Player deleted successfully!");
+
     }
 
-    document.getElementById("year").textContent = new Date().getFullYear();
+    // CURRENT YEAR
+
+    document.getElementById("year").textContent =
+        new Date().getFullYear();
+
+    // INITIAL DISPLAY
 
     renderPlayers();
 
