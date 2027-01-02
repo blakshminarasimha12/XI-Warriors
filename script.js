@@ -1,34 +1,58 @@
-const intro = document.getElementById('intro');
-const closeIntro = () => {
-  intro.classList.add('hide');
-  document.body.classList.remove('intro-active');
-  window.setTimeout(() => intro.remove(), 900);
-};
-document.body.classList.add('intro-active');
-document.getElementById('enterBtn').addEventListener('click', closeIntro);
-document.getElementById('skipBtn').addEventListener('click', closeIntro);
-window.setTimeout(() => { if (document.getElementById('intro')) closeIntro(); }, 7500);
-const menuToggle = document.getElementById('menuToggle');
-const navMenu = document.getElementById('navMenu');
-menuToggle.addEventListener('click', () => navMenu.classList.toggle('open'));
-navMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => navMenu.classList.remove('open')));
-document.getElementById('year').textContent = new Date().getFullYear();
-
-// XI WARRIORS INTRO CONTROL
 
 document.addEventListener("DOMContentLoaded", function () {
-    const intro = document.getElementById("xw-intro");
-    const enterButton = document.getElementById("xw-enter");
 
-    if (!intro || !enterButton) return;
+    const intro = document.getElementById("intro");
+    const enterBtn = document.getElementById("enterBtn");
+    const skipBtn = document.getElementById("skipBtn");
 
-    function closeWarriorsIntro() {
-        intro.classList.add("xw-hide");
+    // Close the cinematic intro
+    function closeIntro() {
+        if (!intro) return;
+
+        intro.classList.add("intro-hidden");
+
+        setTimeout(function () {
+            intro.style.display = "none";
+        }, 1000);
     }
 
-    enterButton.addEventListener("click", closeWarriorsIntro);
+    // Enter button
+    if (enterBtn) {
+        enterBtn.addEventListener("click", closeIntro);
+    }
 
-    // Automatically enter the website after 7 seconds
-    setTimeout(closeWarriorsIntro, 7000);
+    // Skip button
+    if (skipBtn) {
+        skipBtn.addEventListener("click", closeIntro);
+    }
+
+    // Automatic intro close after 10 seconds
+    if (intro) {
+        setTimeout(closeIntro, 10000);
+    }
+
+    // Mobile navigation
+    const menuToggle = document.getElementById("menuToggle");
+    const navMenu = document.getElementById("navMenu");
+
+    if (menuToggle && navMenu) {
+        menuToggle.addEventListener("click", function () {
+            navMenu.classList.toggle("nav-open");
+        });
+
+        navMenu.querySelectorAll("a").forEach(function (link) {
+            link.addEventListener("click", function () {
+                navMenu.classList.remove("nav-open");
+            });
+        });
+    }
+
+    // Current year
+    const year = document.getElementById("year");
+
+    if (year) {
+        year.textContent = new Date().getFullYear();
+    }
+
 });
 
