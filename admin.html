@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XI Warriors | Admin Dashboard</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="brand">
+            <img src="./xi-warriors-logo.jpg" alt="XI Warriors Logo">
+            <div>
+                <h2>XI WARRIORS</h2>
+                <p>ADMIN PANEL</p>
+            </div>
+        </div>
+
+        <nav>
+            <a href="#overview" class="active">Dashboard</a>
+            <a href="#players">Players</a>
+            <a href="#matches">Matches</a>
+            <a href="#settings">Settings</a>
+            <a href="./index.html">View Website ↗</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <span>XI WARRIORS</span>
+            <p>One Team. One Fight. One Victory.</p>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="subtitle">CLUB MANAGEMENT</p>
+                <h1>Admin Dashboard</h1>
+            </div>
+            <a href="./index.html" class="website-btn">
+                Visit Website ↗
+            </a>
+        </header>
+
+        <!-- OVERVIEW -->
+        <section id="overview" class="welcome">
+            <div>
+                <p>WELCOME TO XI WARRIORS</p>
+                <h2>Manage Your Team.</h2>
+                <p>Control players, matches and club information.</p>
+            </div>
+            <div class="welcome-logo">XI</div>
+        </section>
+
+        <!-- STATISTICS -->
+        <section class="stats">
+
+            <div class="stat-card">
+                <p>TOTAL PLAYERS</p>
+                <h2 id="totalPlayers">3</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>BATSMEN</p>
+                <h2 id="totalBatsmen">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>BOWLERS</p>
+                <h2 id="totalBowlers">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>ALL-ROUNDERS</p>
+                <h2 id="totalAllrounders">3</h2>
+            </div>
+
+        </section>
+
+        <!-- PLAYERS -->
+        <section id="players" class="players-section">
+
+            <div class="section-heading">
+                <div>
+                    <p class="subtitle">SQUAD MANAGEMENT</p>
+                    <h2>Team Players</h2>
+                </div>
+
+                <button id="addPlayerBtn" class="add-btn">
+                    + Add Player
+                </button>
+            </div>
+
+            <div class="player-form" id="playerFormContainer" hidden>
+
+                <h3>Add New Player</h3>
+
+                <form id="playerForm">
+
+                    <input type="text" id="playerName"
+                        placeholder="Player Full Name" required>
+
+                    <select id="playerRole">
+                        <option value="Batsman">Batsman</option>
+                        <option value="Bowler">Bowler</option>
+                        <option value="All-rounder">All-rounder</option>
+                        <option value="Wicket Keeper">Wicket Keeper</option>
+                    </select>
+
+                    <input type="text" id="jerseyNumber"
+                        placeholder="Jersey Number">
+
+                    <input type="text" id="battingStyle"
+                        placeholder="Batting Style">
+
+                    <input type="text" id="bowlingStyle"
+                        placeholder="Bowling Style">
+
+                    <select id="playerPosition">
+                        <option value="Player">Player</option>
+                        <option value="Captain">Captain</option>
+                        <option value="Vice Captain">Vice Captain</option>
+                    </select>
+
+                    <input type="url" id="playerPhoto"
+                        placeholder="Player Photo URL">
+
+                    <button type="submit" class="add-btn">
+                        Save Player
+                    </button>
+
+                </form>
+            </div>
+
+            <div class="player-list" id="playerList"></div>
+
+        </section>
+
+        <footer>
+            XI WARRIORS CRICKET CLUB
+            <span>© <span id="year"></span></span>
+        </footer>
+
+    </main>
+</div>
+
+<script src="admin.js"></script>
+</body>
+</html>
