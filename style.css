@@ -146,4 +146,10 @@
         letter-spacing: 1px;
     }
 }
-
+.team-logo {
+    width: 180px;
+    height: 150px;
+    object-fit: contain;
+    display: block;
+    margin: 20px auto;
+}
