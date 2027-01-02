@@ -43,6 +43,7 @@
                 <p class="subtitle">CLUB MANAGEMENT</p>
                 <h1>Admin Dashboard</h1>
             </div>
+
             <a href="./index.html" class="website-btn">
                 Visit Website ↗
             </a>
@@ -97,53 +98,97 @@
                 </button>
             </div>
 
+            <!-- ADD PLAYER FORM -->
             <div class="player-form" id="playerFormContainer" hidden>
 
                 <h3>Add New Player</h3>
 
                 <form id="playerForm">
 
-                    <input type="text" id="playerName"
-                        placeholder="Player Full Name" required>
+                    <!-- PLAYER NAME -->
+                    <input
+                        type="text"
+                        id="playerName"
+                        placeholder="Player Full Name"
+                        required
+                    >
 
-                    <select id="playerRole">
+                    <!-- PLAYER ROLE -->
+                    <select id="playerRole" required>
+                        <option value="" disabled selected>
+                            Select Player Role
+                        </option>
                         <option value="Batsman">Batsman</option>
                         <option value="Bowler">Bowler</option>
                         <option value="All-rounder">All-rounder</option>
                         <option value="Wicket Keeper">Wicket Keeper</option>
                     </select>
 
-                    <input type="text" id="jerseyNumber"
-                        placeholder="Jersey Number">
+                    <!-- JERSEY NUMBER -->
+                    <input
+                        type="number"
+                        id="jerseyNumber"
+                        placeholder="Jersey Number"
+                        min="0"
+                    >
 
-                    <input type="text" id="battingStyle"
-                        placeholder="Batting Style">
+                    <!-- BATTING STYLE -->
+                    <select id="battingStyle" required>
+                        <option value="" disabled selected>
+                            Select Batting Style
+                        </option>
+                        <option value="Right Hand">Right Hand</option>
+                        <option value="Left Hand">Left Hand</option>
+                    </select>
 
-                    <input type="text" id="bowlingStyle"
-                        placeholder="Bowling Style">
+                    <!-- BOWLING STYLE -->
+                    <select id="bowlingStyle" required>
+                        <option value="" disabled selected>
+                            Select Bowling Style
+                        </option>
+                        <option value="Right Arm Fast">Right Arm Fast</option>
+                        <option value="Right Arm Medium">Right Arm Medium</option>
+                        <option value="Right Arm Off Break">Right Arm Off Break</option>
+                        <option value="Right Arm Leg Break">Right Arm Leg Break</option>
+                        <option value="Left Arm Fast">Left Arm Fast</option>
+                        <option value="Left Arm Medium">Left Arm Medium</option>
+                        <option value="Left Arm Orthodox">Left Arm Orthodox</option>
+                        <option value="Left Arm Chinaman">Left Arm Chinaman</option>
+                        <option value="Does Not Bowl">Does Not Bowl</option>
+                    </select>
 
-                    <select id="playerPosition">
+                    <!-- PLAYER POSITION -->
+                    <select id="playerPosition" required>
+                        <option value="" disabled selected>
+                            Select Player Position
+                        </option>
                         <option value="Player">Player</option>
                         <option value="Captain">Captain</option>
                         <option value="Vice Captain">Vice Captain</option>
                     </select>
 
-                    
-<label for="playerPhoto" class="photo-upload">
-    <span>UPLOAD PLAYER PHOTO</span>
-    <input
-        type="file"
-        id="playerPhoto"
-        accept="image/png, image/jpeg, image/webp"
-    >
-</label>
+                    <!-- PHOTO UPLOAD -->
+                    <div class="photo-upload">
 
-<img
-    id="photoPreview"
-    alt="Player Photo Preview"
-    style="display:none; width:120px; height:120px; object-fit:cover; border-radius:10px;"
->
+                        <label for="playerPhoto">
+                            UPLOAD PLAYER PHOTO
+                        </label>
 
+                        <input
+                            type="file"
+                            id="playerPhoto"
+                            accept="image/png,image/jpeg,image/webp"
+                        >
+
+                        <img
+                            id="photoPreview"
+                            alt="Player Photo Preview"
+                            style="display:none; width:120px; height:120px; object-fit:cover; border-radius:10px;"
+                        >
+
+                    </div>
+
+                    <!-- SAVE BUTTON -->
                     <button type="submit" class="add-btn">
                         Save Player
                     </button>
@@ -151,10 +196,12 @@
                 </form>
             </div>
 
+            <!-- PLAYER CARDS -->
             <div class="player-list" id="playerList"></div>
 
         </section>
 
+        <!-- FOOTER -->
         <footer>
             XI WARRIORS CRICKET CLUB
             <span>© <span id="year"></span></span>
@@ -164,5 +211,6 @@
 </div>
 
 <script src="admin.js"></script>
+
 </body>
 </html>
