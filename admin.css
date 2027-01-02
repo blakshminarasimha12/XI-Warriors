@@ -487,3 +487,32 @@ footer span {
         flex-direction: column;
     }
 }
+
+/* PLAYER PHOTO UPLOAD */
+
+.photo-upload {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+    background: #111;
+    border: 1px dashed #ff8500;
+    border-radius: 8px;
+    color: #ff8500;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.photo-upload input {
+    width: 100%;
+    color: white;
+    border: none;
+    padding: 8px;
+    cursor: pointer;
+}
+
+#photoPreview {
+    border: 2px solid #ff8500;
+    margin-top: 10px;
+}
