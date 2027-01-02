@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080808" />
+  <meta name="description" content="XI Warriors Cricket Club — One Team. One Fight. One Victory." />
+  <title>XI Warriors Cricket Club | Official</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="intro" id="intro" aria-label="XI Warriors intro">
+    <div class="intro-lights"></div><div class="intro-grain"></div>
+    <div class="intro-content">
+      <div class="intro-line"></div>
+      <img src="assets/xi-warriors-logo.jpg" alt="XI Warriors tiger logo" class="intro-logo">
+      <p class="intro-kicker">THE WARRIORS ARE HERE</p>
+      <h1>XI <span>WARRIORS</span></h1>
+      <p class="intro-motto">ONE TEAM. ONE FIGHT. ONE VICTORY.</p>
+      <button class="enter-btn" id="enterBtn">ENTER THE ARENA <span>↗</span></button>
+    </div>
+    <button class="skip-btn" id="skipBtn">SKIP INTRO</button>
+    <div class="intro-progress"><span></span></div>
+  </div>
+
+  <header class="site-header">
+    <a class="brand" href="#home"><img src="assets/xi-warriors-logo.jpg" alt="XI Warriors logo"><span>XI <b>WARRIORS</b><small>CRICKET CLUB</small></span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+    <nav id="navMenu">
+      <a href="#home">HOME</a><a href="#about">ABOUT</a><a href="#squad">SQUAD</a><a href="#matches">MATCH CENTRE</a><a href="#contact" class="nav-cta">CONTACT</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-image"></div><div class="hero-shade"></div>
+      <div class="hero-content">
+        <p class="eyebrow"><span></span> CHENNAI • EST. 2025</p>
+        <h1>BUILT TO<br><em>FIGHT.</em></h1>
+        <p class="hero-copy">More than a team. A brotherhood driven by discipline, dedication and the hunger to win.</p>
+        <div class="hero-actions"><a class="button button-orange" href="#squad">MEET THE WARRIORS <span>↗</span></a><a class="text-link" href="#about">OUR STORY <span>→</span></a></div>
+      </div>
+      <div class="hero-stamp"><span>XI</span><small>WARRIORS<br>CRICKET CLUB</small></div>
+      <div class="hero-bottom"><span>ONE TEAM. ONE FIGHT. ONE VICTORY.</span><span>SCROLL TO EXPLORE ↓</span></div>
+    </section>
+
+    <section class="ticker"><div>DISCIPLINE <i>✦</i> DEDICATION <i>✦</i> DETERMINATION <i>✦</i> DESTINY <i>✦</i> DISCIPLINE <i>✦</i> DEDICATION <i>✦</i></div></section>
+
+    <section class="section about" id="about">
+      <div class="section-tag">01 / WHO WE ARE</div>
+      <div class="about-grid"><div><h2>ONE CREST.<br><span>ONE PURPOSE.</span></h2></div><div class="about-text"><p class="lead">We are XI Warriors — a cricket club built on unity, courage and the love of the game.</p><p>From every practice session to every match day, we believe in standing together, competing with respect and giving our best for the team. Our identity is simple: play hard, stay disciplined and fight as one.</p><div class="location">⌖ &nbsp; SHOLINGANALLUR, CHENNAI, TAMIL NADU</div></div></div>
+    </section>
+
+    <section class="section squad" id="squad">
+      <div class="section-heading"><div><div class="section-tag">02 / THE PEOPLE</div><h2>MEET THE <span>WARRIORS.</span></h2></div><p>Leadership built on commitment.<br>One team moving as one.</p></div>
+      <div class="leaders-grid">
+        <article class="leader-card"><div class="leader-number">01</div><div class="leader-role">CAPTAIN &amp; MANAGER</div><h3>CHIRANJEEVI</h3><div class="leader-line"></div><p>Leading the team with discipline, belief and purpose.</p></article>
+        <article class="leader-card"><div class="leader-number">02</div><div class="leader-role">VICE CAPTAIN</div><h3>EDIGA<br>VANNURSWAMY</h3><div class="leader-line"></div><p>Supporting the mission. Strengthening the unit.</p></article>
+        <article class="squad-callout"><div class="callout-mark">XI</div><h3>THE SQUAD<br>IS THE <span>STRENGTH.</span></h3><p>More player profiles and squad details will appear here as they are added by the club.</p></article>
+      </div>
+    </section>
+
+    <section class="match-section" id="matches"><div class="match-inner"><div class="section-tag">03 / MATCH CENTRE</div><h2>EVERY MATCH.<br><span>EVERY MOMENT.</span></h2><p>Fixtures, results and score updates — all in one place.</p><div class="match-placeholder"><span class="live-dot"></span><div><b>MATCH UPDATES</b><small>Fixtures and results will be published here.</small></div><span class="match-arrow">↗</span></div></div></section>
+
+    <section class="contact section" id="contact"><div class="section-tag">04 / CONNECT WITH US</div><div class="contact-grid"><h2>READY TO<br><span>JOIN THE FIGHT?</span></h2><div class="contact-details"><p>For club enquiries and cricket-related communication:</p><a href="tel:9030488669">+91 90304 88669</a><a href="mailto:xiwarrios@gmail.com">xiwarrios@gmail.com</a><a href="https://www.instagram.com/xiwarriors2025" target="_blank" rel="noopener">INSTAGRAM ↗</a><small>Sholinganallur, Chennai, Tamil Nadu – 600119</small></div></div></section>
+  </main>
+  <footer><div class="footer-brand">XI <span>WARRIORS</span></div><p>ONE TEAM. ONE FIGHT. ONE VICTORY.</p><small>© <span id="year"></span> XI Warriors Cricket Club. All rights reserved.</small></footer>
+  <script src="script.js"></script>
+</body>
+</html>
