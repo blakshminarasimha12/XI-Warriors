@@ -11,6 +11,48 @@
 
 /* COMPLETE SQUAD SECTION */
 
+/* XI WARRIORS SOCIAL LINKS */
+
+.social-links {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.social-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 22px;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    border: 1px solid #ff8500;
+    color: white;
+    transition: 0.3s ease;
+}
+
+.social-link.instagram {
+    border-color: #d9a441;
+}
+
+.social-link.youtube {
+    border-color: #ff3030;
+}
+
+.social-link:hover {
+    background: #ff8500;
+    color: #080808;
+    transform: translateY(-3px);
+}
+
+.social-link.youtube:hover {
+    background: #ff3030;
+    color: white;
+}
+
 .squad-section {
     background: #101010;
     color: white;
