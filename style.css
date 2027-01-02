@@ -15,6 +15,26 @@
 
 .social-links {
     display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.social-links a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 700;
+    transition: color 0.3s ease;
+}
+
+.social-links a:hover {
+    color: #ff8500;
+}
+
+.social-links {
+    display: flex;
     align-items: center;
     gap: 15px;
     flex-wrap: wrap;
