@@ -12,6 +12,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const totalAllrounders = document.getElementById("totalAllrounders");
 
     let editingPlayerId = null;
+    let selectedPhotoData = "";
 
     const defaultPlayers = [
         {
@@ -45,7 +46,36 @@ document.addEventListener("DOMContentLoaded", function () {
             photo: ""
         }
     ];
+    const photoInput = document.getElementById("playerPhoto");
+const photoPreview = document.getElementById("photoPreview");
 
+photoInput.addEventListener("change", function () {
+    const file = this.files[0];
+
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+        alert("Please select an image file.");
+        this.value = "";
+        return;
+    }
+
+    if (file.size > 2 * 1024 * 1024) {
+        alert("Photo size must be below 2 MB.");
+        this.value = "";
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function (event) {
+        selectedPhotoData = event.target.result;
+        photoPreview.src = selectedPhotoData;
+        photoPreview.style.display = "block";
+    };
+
+    reader.readAsDataURL(file);
+});
     let players;
 
     try {
@@ -167,7 +197,7 @@ document.addEventListener("DOMContentLoaded", function () {
             batting: document.getElementById("battingStyle").value.trim(),
             bowling: document.getElementById("bowlingStyle").value.trim(),
             position: document.getElementById("playerPosition").value,
-            photo: document.getElementById("playerPhoto").value.trim()
+            photo: selectedPhotoData
         };
 
         if (!player.name) {
@@ -187,6 +217,9 @@ document.addEventListener("DOMContentLoaded", function () {
         renderPlayers();
 
         playerForm.reset();
+        selectedPhotoData = "";
+photoPreview.style.display = "none";
+photoInput.value = "";
         playerFormContainer.hidden = true;
         editingPlayerId = null;
 
@@ -205,7 +238,15 @@ document.addEventListener("DOMContentLoaded", function () {
         document.getElementById("battingStyle").value = player.batting;
         document.getElementById("bowlingStyle").value = player.bowling;
         document.getElementById("playerPosition").value = player.position;
-        document.getElementById("playerPhoto").value = player.photo;
+        selectedPhotoData = player.photo || "";
+photoInput.value = "";
+
+if (selectedPhotoData) {
+    photoPreview.src = selectedPhotoData;
+    photoPreview.style.display = "block";
+} else {
+    photoPreview.style.display = "none";
+}
 
         playerFormContainer.hidden = false;
         playerForm.scrollIntoView({ behavior: "smooth" });
