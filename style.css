@@ -12,7 +12,21 @@
 /* COMPLETE SQUAD SECTION */
 
 /* XI WARRIORS SOCIAL LINKS */
+.social-links a.youtube,
+.social-links a.social-link {
+    display: inline-block;
+    width: auto;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: white;
+    text-decoration: none;
+    text-align: left;
+}
 
+.social-links a:hover {
+    color: #ff8500;
+}
 .social-links {
     display: flex;
     flex-direction: column;
