@@ -13,3 +13,22 @@ const navMenu = document.getElementById('navMenu');
 menuToggle.addEventListener('click', () => navMenu.classList.toggle('open'));
 navMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => navMenu.classList.remove('open')));
 document.getElementById('year').textContent = new Date().getFullYear();
+
+// XI WARRIORS INTRO CONTROL
+
+document.addEventListener("DOMContentLoaded", function () {
+    const intro = document.getElementById("xw-intro");
+    const enterButton = document.getElementById("xw-enter");
+
+    if (!intro || !enterButton) return;
+
+    function closeWarriorsIntro() {
+        intro.classList.add("xw-hide");
+    }
+
+    enterButton.addEventListener("click", closeWarriorsIntro);
+
+    // Automatically enter the website after 7 seconds
+    setTimeout(closeWarriorsIntro, 7000);
+});
+
