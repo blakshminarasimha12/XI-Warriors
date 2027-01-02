@@ -128,8 +128,21 @@
                         <option value="Vice Captain">Vice Captain</option>
                     </select>
 
-                    <input type="url" id="playerPhoto"
-                        placeholder="Player Photo URL">
+                    
+<label for="playerPhoto" class="photo-upload">
+    <span>UPLOAD PLAYER PHOTO</span>
+    <input
+        type="file"
+        id="playerPhoto"
+        accept="image/png, image/jpeg, image/webp"
+    >
+</label>
+
+<img
+    id="photoPreview"
+    alt="Player Photo Preview"
+    style="display:none; width:120px; height:120px; object-fit:cover; border-radius:10px;"
+>
 
                     <button type="submit" class="add-btn">
                         Save Player
